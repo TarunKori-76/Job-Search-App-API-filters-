@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indeed Jobs — India</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">i</div>
+      <div class="brandText">
+        <h1>Indeed Jobs</h1>
+        <p>Search jobs in India</p>
+      </div>
+    </div>
+
+    <div class="topSearch">
+      <input id="searchInput" type="text" placeholder="Job title, keyword, company..." />
+      <button id="searchBtn">Find Jobs</button>
+    </div>
+
+    <div class="topActions">
+      <button id="savedBtn" class="ghostBtn">Saved</button>
+      <button id="refreshBtn" class="primaryBtn">Refresh</button>
+    </div>
+  </header>
+
+  <!-- Layout -->
+  <main class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>Filters</h2>
+
+      <div class="filterBlock">
+        <label>Location</label>
+        <input id="locationInput" type="text" placeholder="Ex: Hyderabad, Bengaluru, Remote..." />
+      </div>
+
+      <div class="filterBlock">
+        <label>Job Type</label>
+        <select id="typeSelect">
+          <option value="">All</option>
+          <option value="Full-time">Full-time</option>
+          <option value="Part-time">Part-time</option>
+          <option value="Contract">Contract</option>
+          <option value="Internship">Internship</option>
+        </select>
+      </div>
+
+      <div class="filterBlock">
+        <label>Work Mode</label>
+        <select id="remoteSelect">
+          <option value="">All</option>
+          <option value="Remote">Remote</option>
+          <option value="Onsite">Onsite</option>
+          <option value="Hybrid">Hybrid</option>
+        </select>
+      </div>
+
+      <div class="filterBlock">
+        <label>Experience Level</label>
+        <select id="levelSelect">
+          <option value="">All</option>
+          <option value="Entry">Entry</option>
+          <option value="Mid">Mid</option>
+          <option value="Senior">Senior</option>
+        </select>
+      </div>
+
+      <div class="filterBlock">
+        <label>Min Salary (₹ per year)</label>
+        <input id="salaryInput" type="number" min="0" placeholder="Ex: 600000" />
+      </div>
+
+      <div class="filterBlock">
+        <label>Sort By</label>
+        <select id="sortSelect">
+          <option value="relevance">Relevance</option>
+          <option value="newest">Newest</option>
+          <option value="salary">Salary (High → Low)</option>
+        </select>
+      </div>
+
+      <button id="applyFiltersBtn" class="primaryBtn full">Apply Filters</button>
+      <button id="resetBtn" class="ghostBtn full">Reset</button>
+
+      <div class="note">
+        <p>
+          Uses a public remote jobs API.<br/>
+          If API fails, demo jobs load automatically.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Content -->
+    <section class="content">
+
+      <!-- Categories -->
+      <div class="categories">
+        <button class="cat active" data-cat="">All</button>
+        <button class="cat" data-cat="engineering">Engineering</button>
+        <button class="cat" data-cat="design">Design</button>
+        <button class="cat" data-cat="marketing">Marketing</button>
+        <button class="cat" data-cat="data">Data</button>
+        <button class="cat" data-cat="product">Product</button>
+      </div>
+
+      <!-- Results header -->
+      <div class="resultsHeader">
+        <div>
+          <h2 id="resultsTitle">Recommended Jobs</h2>
+          <p id="resultsMeta">Loading jobs...</p>
+        </div>
+        <div class="pill">
+          <span id="countPill">0</span> jobs
+        </div>
+      </div>
+
+      <!-- Jobs Grid -->
+      <div id="jobsGrid" class="jobsGrid"></div>
+
+      <!-- Empty state -->
+      <div id="emptyState" class="empty hidden">
+        <h3>No jobs found</h3>
+        <p>Try changing filters or searching a different keyword.</p>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Saved Drawer -->
+  <div id="savedDrawer" class="drawer hidden">
+    <div class="drawerHeader">
+      <h3>Saved Jobs</h3>
+      <button id="closeSaved" class="ghostBtn">Close</button>
+    </div>
+    <div id="savedList" class="savedList"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
